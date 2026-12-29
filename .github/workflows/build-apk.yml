@@ -50,6 +50,18 @@ jobs:
               -dname "CN=Android Debug,O=Android,C=US"
           fi
 
+      - name: Restore google-services.json from secret
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ ! -f app/google-services.json ]; then
+            if [ -z "$GOOGLE_SERVICES_JSON" ]; then
+              echo "::error::Missing app/google-services.json. Add a repository secret named GOOGLE_SERVICES_JSON with the contents of app/google-services.json."
+              exit 1
+            fi
+            printf '%s\n' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+          fi
+
       - name: Build Debug APK
         run: |
           chmod +x gradlew
