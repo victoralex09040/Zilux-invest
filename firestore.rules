@@ -1,0 +1,346 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        ('email' in request.auth.token
+          && request.auth.token.email == 'victoralex09040@gmail.com'
+          && 'email_verified' in request.auth.token
+          && request.auth.token.email_verified == true)
+        || ('admin' in request.auth.token && request.auth.token.admin == true)
+      );
+    }
+
+    function isDocOwner() {
+      return isSignedIn()
+        && ('ownerUid' in resource.data)
+        && resource.data.ownerUid is string
+        && resource.data.ownerUid == request.auth.uid;
+    }
+
+    function isIncomingOwner() {
+      return isSignedIn()
+        && ('ownerUid' in request.resource.data)
+        && request.resource.data.ownerUid is string
+        && request.resource.data.ownerUid == request.auth.uid;
+    }
+
+    function isLegacyUnclaimedDoc() {
+      return !('ownerUid' in resource.data)
+        || !(resource.data.ownerUid is string)
+        || resource.data.ownerUid == '';
+    }
+
+    function isVerifiedEmailOwner() {
+      return isSignedIn()
+        && ('email' in request.auth.token)
+        && request.auth.token.email is string
+        && ('email_verified' in request.auth.token)
+        && request.auth.token.email_verified == true
+        && ('email' in resource.data)
+        && resource.data.email is string
+        && resource.data.email.size() > 0
+        && (
+          resource.data.email == request.auth.token.email
+          || resource.data.email.lower() == request.auth.token.email.lower()
+        );
+    }
+
+    function isValidString(data, field, minLen, maxLen) {
+      return (field in data)
+        && data[field] is string
+        && data[field].size() >= minLen
+        && data[field].size() <= maxLen;
+    }
+
+    function isValidOptionalString(data, field, maxLen) {
+      return !(field in data)
+        || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidNonNegativeNumber(data, field) {
+      return (field in data)
+        && (data[field] is int || data[field] is float)
+        && data[field] >= 0;
+    }
+
+    function isValidOptionalNonNegativeNumber(data, field) {
+      return !(field in data)
+        || ((data[field] is int || data[field] is float) && data[field] >= 0);
+    }
+
+    function isValidBoundedTimestamp(data, field) {
+      return !(field in data)
+        || (data[field] is int && data[field] >= 0 && data[field] <= request.time.toMillis() + 300000)
+        || (data[field] is timestamp && data[field] <= request.time);
+    }
+
+    function isValidUser(data) {
+      return isValidString(data, 'username', 1, 64)
+        && isValidString(data, 'fullName', 0, 120)
+        && isValidOptionalString(data, 'email', 160)
+        && isValidOptionalString(data, 'passwordHash', 256)
+        && isValidOptionalNonNegativeNumber(data, 'cashBalance')
+        && isValidOptionalNonNegativeNumber(data, 'referralBalance')
+        && isValidBoundedTimestamp(data, 'updatedAt');
+    }
+
+    function isValidInvestment(data) {
+      return isValidString(data, 'username', 1, 64)
+        && isValidString(data, 'planId', 1, 80)
+        && isValidNonNegativeNumber(data, 'amount')
+        && (data.durationDays is int && data.durationDays >= 0)
+        && isValidBoundedTimestamp(data, 'purchaseTimestamp');
+    }
+
+    function isValidTransaction(data) {
+      return isValidString(data, 'username', 1, 64)
+        && isValidString(data, 'type', 1, 40)
+        && isValidNonNegativeNumber(data, 'totalAmount')
+        && isValidString(data, 'status', 1, 40)
+        && isValidBoundedTimestamp(data, 'timestamp');
+    }
+
+    function isValidTransactionReport(data) {
+      return isValidString(data, 'reportId', 1, 120)
+        && isValidString(data, 'referenceId', 1, 120)
+        && isValidString(data, 'username', 1, 64)
+        && isValidString(data, 'reason', 0, 2000)
+        && isValidBoundedTimestamp(data, 'reportedAt')
+        && isValidBoundedTimestamp(data, 'updatedAt');
+    }
+
+    function isValidRewardSubmission(data) {
+      return isValidString(data, 'submissionId', 1, 120)
+        && isValidString(data, 'missionId', 1, 120)
+        && isValidString(data, 'username', 1, 64)
+        && isValidNonNegativeNumber(data, 'rewardAmount')
+        && isValidBoundedTimestamp(data, 'submittedAt')
+        && isValidBoundedTimestamp(data, 'updatedAt');
+    }
+
+    function isValidAdminSetting(data) {
+      return isValidString(data, 'key', 1, 120)
+        && isValidString(data, 'value', 0, 100000)
+        && isValidBoundedTimestamp(data, 'updatedAt');
+    }
+
+    function isValidDeletedAccount(data) {
+      return isValidString(data, 'username', 1, 64)
+        && isValidBoundedTimestamp(data, 'deletionTimestamp');
+    }
+
+    function isValidRestrictedCredential(data) {
+      return isValidString(data, 'credential', 1, 200)
+        && ('type' in data)
+        && data.type in ['USERNAME', 'EMAIL']
+        && isValidBoundedTimestamp(data, 'timestamp');
+    }
+
+    function isValidAppErrorLog(data) {
+      return isValidString(data, 'errorId', 1, 120)
+        && isValidString(data, 'username', 1, 64)
+        && isValidString(data, 'rawMessage', 0, 10000)
+        && isValidBoundedTimestamp(data, 'timestamp');
+    }
+
+    function isValidAdminAuditLog(data) {
+      return isValidString(data, 'id', 1, 120)
+        && isValidString(data, 'actor', 1, 64)
+        && isValidString(data, 'target', 1, 64)
+        && isValidString(data, 'action', 1, 64)
+        && isValidString(data, 'details', 0, 400)
+        && isValidBoundedTimestamp(data, 'timestampMs');
+    }
+
+    match /users/{userId} {
+      allow read: if isAdmin() || isDocOwner() || (isLegacyUnclaimedDoc() && isVerifiedEmailOwner());
+      allow create: if isAdmin() || (
+        isIncomingOwner()
+        && isValidUser(request.resource.data)
+        && !('balanceUsd' in request.resource.data)
+      );
+      allow update: if isAdmin() || (
+        isDocOwner()
+        && isIncomingOwner()
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && isValidUser(request.resource.data)
+        && (
+          !('balanceUsd' in request.resource.data)
+          || (('balanceUsd' in resource.data) && request.resource.data.balanceUsd == resource.data.balanceUsd)
+        )
+      ) || (
+        isLegacyUnclaimedDoc()
+        && isVerifiedEmailOwner()
+        && isIncomingOwner()
+        && isValidUser(request.resource.data)
+        && (
+          !('balanceUsd' in request.resource.data)
+          || (('balanceUsd' in resource.data) && request.resource.data.balanceUsd == resource.data.balanceUsd)
+        )
+      );
+      allow delete: if isAdmin() || isDocOwner();
+    }
+
+    match /investments/{investmentId} {
+      allow read: if isAdmin() || isDocOwner();
+      allow create: if isAdmin() || (isIncomingOwner() && isValidInvestment(request.resource.data));
+      allow update: if isAdmin() || (
+        isDocOwner()
+        && isIncomingOwner()
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && isValidInvestment(request.resource.data)
+      );
+      allow delete: if isAdmin();
+    }
+
+    match /transactions/{transactionId} {
+      allow read: if isAdmin() || isDocOwner();
+      allow create: if isAdmin() || (isIncomingOwner() && isValidTransaction(request.resource.data));
+      allow update: if isAdmin() || (
+        isDocOwner()
+        && isIncomingOwner()
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && isValidTransaction(request.resource.data)
+      );
+      allow delete: if isAdmin();
+    }
+
+    match /transaction_reports/{reportId} {
+      allow read: if isAdmin() || isDocOwner();
+      allow create: if isAdmin() || (isIncomingOwner() && isValidTransactionReport(request.resource.data));
+      allow update: if isAdmin() || (
+        isDocOwner()
+        && isIncomingOwner()
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && isValidTransactionReport(request.resource.data)
+      );
+      allow delete: if isAdmin();
+    }
+
+    match /reward_submissions/{submissionId} {
+      allow read: if isAdmin() || isDocOwner();
+      allow create: if isAdmin() || (isIncomingOwner() && isValidRewardSubmission(request.resource.data));
+      allow update: if isAdmin() || (
+        isDocOwner()
+        && isIncomingOwner()
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && isValidRewardSubmission(request.resource.data)
+      );
+      allow delete: if isAdmin();
+    }
+
+    match /admin_settings/{settingKey} {
+      allow read: if isSignedIn();
+      allow create, update: if isAdmin() && isValidAdminSetting(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /deleted_accounts/{docId} {
+      allow read: if isAdmin();
+      allow create, update: if isAdmin() && isValidDeletedAccount(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /restricted_credentials/{docId} {
+      allow read: if isSignedIn();
+      allow create: if (isAdmin() && isValidRestrictedCredential(request.resource.data))
+        || (isSignedIn()
+            && isIncomingOwner()
+            && request.resource.data.type == 'EMAIL'
+            && request.resource.data.credential == docId
+            && request.resource.data.reason == 'DUPLICATE_FACE_FRAUD'
+            && isValidRestrictedCredential(request.resource.data));
+      allow update, delete: if isAdmin();
+    }
+
+    function isValidFaceBuckets(data) {
+      return !('buckets' in data)
+        || (data.buckets is list && data.buckets.size() <= 16);
+    }
+
+    function isValidReferralCodeDoc(data, codeId) {
+      return isValidString(data, 'code', 4, 24)
+        && data.code == codeId
+        && isValidString(data, 'username', 1, 64)
+        && isValidBoundedTimestamp(data, 'createdAt');
+    }
+
+    match /face_registry/{userId} {
+      allow read: if isSignedIn();
+      allow create, update: if isAdmin() || (
+        isIncomingOwner()
+        && isValidString(request.resource.data, 'username', 1, 64)
+        && isValidString(request.resource.data, 'signature', 16, 4096)
+        && isValidFaceBuckets(request.resource.data)
+        && isValidBoundedTimestamp(request.resource.data, 'enrolledAt')
+      );
+      allow delete: if isAdmin() || isDocOwner();
+    }
+
+    match /referral_codes/{code} {
+      allow get: if isSignedIn();
+      allow list: if isAdmin();
+      allow create: if isAdmin() || (
+        isIncomingOwner()
+        && isValidReferralCodeDoc(request.resource.data, code)
+      );
+      allow update: if isAdmin() || (
+        isDocOwner()
+        && isIncomingOwner()
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.code == resource.data.code
+        && isValidReferralCodeDoc(request.resource.data, code)
+      );
+      allow delete: if isAdmin();
+    }
+
+    match /telegram_locks/{lockId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /telegram_fraud_logs/{logId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /app_error_logs/{errorId} {
+      allow read: if isAdmin();
+      allow create: if isSignedIn() && isIncomingOwner() && isValidAppErrorLog(request.resource.data);
+      allow update, delete: if isAdmin();
+    }
+
+    match /admin_audit_logs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() && isValidAdminAuditLog(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    match /deposits/{reference} {
+      allow read: if isSignedIn() && (isAdmin() || resource.data.userId == request.auth.uid);
+      allow write: if false;
+    }
+
+    match /credits/{idempotencyKey} {
+      allow read, write: if false;
+    }
+
+    match /depositCredits/{depositReference} {
+      allow read, write: if false;
+    }
+
+    match /balanceTransactions/{transactionId} {
+      allow read: if isSignedIn() && (isAdmin() || resource.data.userId == request.auth.uid);
+      allow write: if false;
+    }
+
+    // Default deny for everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

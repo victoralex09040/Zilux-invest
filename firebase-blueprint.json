@@ -1,0 +1,198 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User account profile, hashed credentials, and portfolio snapshot",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "username": { "type": "string" },
+        "passwordHash": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "cashBalance": { "type": "number" },
+        "referralBalance": { "type": "number" },
+        "referralCode": { "type": "string" },
+        "referredBy": { "type": "string" },
+        "withdrawalPin": { "type": "string" },
+        "referralRewardStatus": { "type": "string" },
+        "isWithdrawalActivated": { "type": "boolean" },
+        "bankBoundAt": { "type": "integer" },
+        "updatedAt": { "type": "integer" }
+      },
+      "required": ["username", "fullName"]
+    },
+    "Investment": {
+      "title": "Investment",
+      "description": "Active or completed user investment contract",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "username": { "type": "string" },
+        "planId": { "type": "string" },
+        "planName": { "type": "string" },
+        "amount": { "type": "number" },
+        "dailyPercentage": { "type": "number" },
+        "durationDays": { "type": "integer" },
+        "purchaseTimestamp": { "type": "integer" }
+      },
+      "required": ["username", "planId", "amount", "durationDays"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Financial transaction record",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "username": { "type": "string" },
+        "type": { "type": "string" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string" },
+        "planName": { "type": "string" },
+        "referenceId": { "type": "string" },
+        "timestamp": { "type": "integer" }
+      },
+      "required": ["username", "type", "totalAmount", "status"]
+    },
+    "TransactionReport": {
+      "title": "TransactionReport",
+      "description": "User-submitted dispute report for a transaction",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "reportId": { "type": "string" },
+        "referenceId": { "type": "string" },
+        "username": { "type": "string" },
+        "reason": { "type": "string" },
+        "disputeStatus": { "type": "string" },
+        "reportedAt": { "type": "integer" },
+        "updatedAt": { "type": "integer" }
+      },
+      "required": ["reportId", "referenceId", "username", "reason"]
+    },
+    "RewardSubmission": {
+      "title": "RewardSubmission",
+      "description": "User submission for reward missions",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "submissionId": { "type": "string" },
+        "missionId": { "type": "string" },
+        "username": { "type": "string" },
+        "rewardAmount": { "type": "number" },
+        "status": { "type": "string" },
+        "submittedAt": { "type": "integer" },
+        "updatedAt": { "type": "integer" }
+      },
+      "required": ["submissionId", "missionId", "username", "rewardAmount"]
+    },
+    "AdminSettings": {
+      "title": "AdminSettings",
+      "description": "Global platform configuration settings",
+      "type": "object",
+      "properties": {
+        "key": { "type": "string" },
+        "value": { "type": "string" },
+        "updatedAt": { "type": "integer" }
+      },
+      "required": ["key", "value"]
+    },
+    "DeletedAccount": {
+      "title": "DeletedAccount",
+      "description": "Archive of deleted user accounts for audit purposes",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string" },
+        "email": { "type": "string" },
+        "fullName": { "type": "string" },
+        "deletionTimestamp": { "type": "integer" }
+      },
+      "required": ["username", "deletionTimestamp"]
+    },
+    "RestrictedCredential": {
+      "title": "RestrictedCredential",
+      "description": "Blacklisted usernames or emails",
+      "type": "object",
+      "properties": {
+        "credential": { "type": "string" },
+        "type": { "type": "string" },
+        "associatedUser": { "type": "string" },
+        "timestamp": { "type": "integer" }
+      },
+      "required": ["credential", "type"]
+    },
+    "TelegramLock": {
+      "title": "TelegramLock",
+      "description": "Unique Telegram ID binding lock",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string" },
+        "telegramId": { "type": "string" }
+      }
+    },
+    "TelegramFraudLog": {
+      "title": "TelegramFraudLog",
+      "description": "Anti-fraud audit records for Telegram binding",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string" },
+        "telegramId": { "type": "string" },
+        "timestamp": { "type": "integer" }
+      }
+    },
+    "AppErrorLog": {
+      "title": "AppErrorLog",
+      "description": "Diagnostic error logs uploaded by signed-in clients",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "errorId": { "type": "string" },
+        "username": { "type": "string" },
+        "rawMessage": { "type": "string" },
+        "timestamp": { "type": "integer" }
+      },
+      "required": ["errorId", "username", "rawMessage"]
+    },
+    "AdminAuditLog": {
+      "title": "AdminAuditLog",
+      "description": "Immutable tamper-evident record of sensitive admin actions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "actor": { "type": "string" },
+        "target": { "type": "string" },
+        "action": { "type": "string" },
+        "details": { "type": "string" },
+        "timestampMs": { "type": "integer" }
+      },
+      "required": ["id", "actor", "target", "action", "details", "timestampMs"]
+    },
+    "ReferralCode": {
+      "title": "ReferralCode",
+      "description": "Publicly-resolvable (signed-in get-only) invite code to referrer username index",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "code": { "type": "string" },
+        "username": { "type": "string" },
+        "createdAt": { "type": "integer" }
+      },
+      "required": ["code", "username", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "User", "description": "User account documents" },
+    "/investments/{investmentId}": { "schema": "Investment", "description": "Investment contracts" },
+    "/transactions/{transactionId}": { "schema": "Transaction", "description": "Financial transactions" },
+    "/transaction_reports/{reportId}": { "schema": "TransactionReport", "description": "Transaction dispute reports" },
+    "/reward_submissions/{submissionId}": { "schema": "RewardSubmission", "description": "Reward mission submissions" },
+    "/admin_settings/{settingKey}": { "schema": "AdminSettings", "description": "Global platform settings" },
+    "/deleted_accounts/{docId}": { "schema": "DeletedAccount", "description": "Deleted account archives" },
+    "/restricted_credentials/{docId}": { "schema": "RestrictedCredential", "description": "Restricted credentials" },
+    "/telegram_locks/{lockId}": { "schema": "TelegramLock", "description": "Telegram binding locks" },
+    "/telegram_fraud_logs/{logId}": { "schema": "TelegramFraudLog", "description": "Telegram fraud logs" },
+    "/app_error_logs/{errorId}": { "schema": "AppErrorLog", "description": "Client diagnostic logs" },
+    "/admin_audit_logs/{logId}": { "schema": "AdminAuditLog", "description": "Immutable admin audit log" },
+    "/referral_codes/{code}": { "schema": "ReferralCode", "description": "Cross-device referral code registry" }
+  }
+}

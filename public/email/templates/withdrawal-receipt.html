@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Withdrawal Confirmation — Zelox</title>
+</head>
+<body style="margin:0;padding:0;background-color:#0B0E14;font-family:Arial,Helvetica,sans-serif;color:#FFFFFF;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#0B0E14;padding:24px 12px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;width:100%;background-color:#171C26;border:1px solid #232B39;border-radius:16px;overflow:hidden;">
+          <!-- Hero Banner -->
+          <tr>
+            <td style="padding:0;background-color:#0B0E14;">
+              <img src="{{bannerUrl}}" alt="Withdrawal Confirmed" width="600" style="display:block;width:100%;max-width:600px;height:auto;border:0;" />
+            </td>
+          </tr>
+          <!-- Badge & Headline -->
+          <tr>
+            <td style="padding:28px 28px 12px 28px;">
+              <span style="display:inline-block;background-color:#0E243B;color:#1E88E5;border:1px solid #1E88E5;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;">WITHDRAWAL {{status}}</span>
+              <h1 style="margin:14px 0 8px 0;font-size:26px;line-height:32px;font-weight:800;color:#FFFFFF;">${{usdAmount}} Payout Processed</h1>
+              <p style="margin:0;font-size:15px;line-height:22px;color:#D0DAE2;font-weight:500;">Hi {{fullName}}, your Zelox withdrawal request has been confirmed and dispatched to your saved destination.</p>
+            </td>
+          </tr>
+          <!-- Payout Details Box -->
+          <tr>
+            <td style="padding:12px 28px 24px 28px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#0B0E14;border:1px solid #232B39;border-radius:12px;">
+                <tr>
+                  <td style="padding:14px 18px;border-bottom:1px solid #232B39;font-size:13px;color:#A9B3C1;font-weight:600;">Amount (USD)</td>
+                  <td align="right" style="padding:14px 18px;border-bottom:1px solid #232B39;font-size:15px;color:#00E676;font-weight:800;">${{usdAmount}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:14px 18px;border-bottom:1px solid #232B39;font-size:13px;color:#A9B3C1;font-weight:600;">Payout Value (NGN)</td>
+                  <td align="right" style="padding:14px 18px;border-bottom:1px solid #232B39;font-size:14px;color:#FFFFFF;font-weight:700;">&#8358;{{ngnAmount}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:14px 18px;border-bottom:1px solid #232B39;font-size:13px;color:#A9B3C1;font-weight:600;">Destination</td>
+                  <td align="right" style="padding:14px 18px;border-bottom:1px solid #232B39;font-size:13px;color:#FFFFFF;font-weight:700;">{{destination}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:14px 18px;border-bottom:1px solid #232B39;font-size:13px;color:#A9B3C1;font-weight:600;">Status</td>
+                  <td align="right" style="padding:14px 18px;border-bottom:1px solid #232B39;font-size:13px;color:#1E88E5;font-weight:800;">{{status}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:14px 18px;border-bottom:1px solid #232B39;font-size:13px;color:#A9B3C1;font-weight:600;">Withdrawal ID</td>
+                  <td align="right" style="padding:14px 18px;border-bottom:1px solid #232B39;font-size:12px;color:#FFD700;font-weight:700;font-family:monospace;">{{withdrawalId}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:14px 18px;font-size:13px;color:#A9B3C1;font-weight:600;">Date &amp; Time</td>
+                  <td align="right" style="padding:14px 18px;font-size:13px;color:#D0DAE2;font-weight:600;">{{date}}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <!-- Footer -->
+          <tr>
+            <td style="padding:18px 28px 26px 28px;border-top:1px solid #232B39;font-size:12px;line-height:18px;color:#A9B3C1;">
+              If you did not authorize this withdrawal, please contact Zelox support immediately with ID <strong style="color:#FFFFFF;">{{withdrawalId}}</strong>.
+              <br /><br />
+              &copy; {{year}} Zelox. All rights reserved.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

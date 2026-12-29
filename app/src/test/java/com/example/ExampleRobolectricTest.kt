@@ -1,8 +1,8 @@
 package com.example
 
-import android.content.Context
+import android.app.Application
 import androidx.test.core.app.ApplicationProvider
-import org.junit.Assert.assertEquals
+import com.example.ui.InvestmentViewModel
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -13,9 +13,14 @@ import org.robolectric.annotation.Config
 class ExampleRobolectricTest {
 
   @Test
-  fun `read string from context`() {
-    val context = ApplicationProvider.getApplicationContext<Context>()
-    val appName = context.getString(R.string.app_name)
-    assertEquals("Zelox", appName)
+  fun testViewModelInstantiation() {
+    val application = ApplicationProvider.getApplicationContext<Application>()
+    try {
+      val viewModel = InvestmentViewModel(application)
+      println("ViewModel initialized successfully: $viewModel")
+    } catch (e: Throwable) {
+      e.printStackTrace()
+      throw e
+    }
   }
 }

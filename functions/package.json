@@ -1,0 +1,25 @@
+{
+  "name": "zilox-syncron-functions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Firebase Cloud Functions v2 backend bridging Zilox and Syncron Checkout",
+  "engines": {
+    "node": "20"
+  },
+  "main": "lib/index.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test test/validation.test.js",
+    "deploy": "firebase deploy --only functions"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "firebase-admin": "^13.0.2",
+    "firebase-functions": "^6.3.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.3"
+  }
+}

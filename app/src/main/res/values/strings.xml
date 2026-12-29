@@ -1,3 +1,11 @@
 <resources>
     <string name="app_name">Zelox</string>
+    <string name="welcome_starry_backdrop_desc">Dark emerald starry sky welcome backdrop</string>
+    <string name="welcome_sound_unmute">Unmute welcome animation sound</string>
+    <string name="welcome_sound_mute">Mute welcome animation sound</string>
+    <string name="welcome_skip_action">Skip onboarding welcome</string>
+    <string name="welcome_skip_hint">Press anywhere or tap (X) to skip intro sequence</string>
+    <string name="tutorial_next_button">Next</string>
+    <string name="tutorial_finish_button">Finish &amp; Start</string>
+    <string name="tutorial_overlay_desc">Interactive new account walkthrough spotlight</string>
 </resources>

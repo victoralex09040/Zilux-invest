@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{headline}} — Zelox</title>
+</head>
+<body style="margin:0;padding:0;background-color:#0B0E14;font-family:Arial,Helvetica,sans-serif;color:#FFFFFF;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#0B0E14;padding:24px 12px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;width:100%;background-color:#171C26;border:1px solid #232B39;border-radius:16px;overflow:hidden;">
+          <!-- Hero Banner -->
+          <tr>
+            <td style="padding:0;background-color:#0B0E14;">
+              <img src="{{bannerUrl}}" alt="Zelox Update" width="600" style="display:block;width:100%;max-width:600px;height:auto;border:0;" />
+            </td>
+          </tr>
+          <!-- Badge & Copy -->
+          <tr>
+            <td style="padding:28px 28px 16px 28px;">
+              <span style="display:inline-block;background-color:#2D2508;color:#FFD700;border:1px solid #FFD700;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;">ZELOX UPDATE</span>
+              <h1 style="margin:14px 0 12px 0;font-size:25px;line-height:31px;font-weight:800;color:#FFFFFF;">{{headline}}</h1>
+              <p style="margin:0 0 12px 0;font-size:15px;line-height:24px;color:#FFFFFF;font-weight:600;">Hi {{fullName}},</p>
+              <div style="font-size:15px;line-height:24px;color:#D0DAE2;font-weight:500;">{{messageHtml}}</div>
+            </td>
+          </tr>
+          <!-- Optional CTA Button -->
+          <tr>
+            <td style="padding:6px 28px 28px 28px;">
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <td align="center" bgcolor="#00E676" style="border-radius:10px;">
+                    <a href="{{ctaUrl}}" target="_blank" style="display:inline-block;padding:14px 26px;font-size:14px;font-weight:800;color:#0B0E14;text-decoration:none;letter-spacing:0.4px;">{{ctaLabel}}</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <!-- Mandatory Unsubscribe Footer -->
+          <tr>
+            <td style="padding:20px 28px 26px 28px;border-top:1px solid #232B39;font-size:12px;line-height:18px;color:#A9B3C1;">
+              You are receiving this promotional email as a registered Zelox member.
+              <br />
+              Don't want promotional emails? <a href="{{unsubscribeUrl}}" style="color:#FFD700;font-weight:700;text-decoration:underline;">Unsubscribe in one click</a>. You will still receive deposit and withdrawal receipts.
+              <br /><br />
+              &copy; {{year}} Zelox. All rights reserved.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
